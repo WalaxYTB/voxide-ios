@@ -21,4 +21,10 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  # Xcode récent : iOS 15 minimum pour toutes les dépendances (Capacitor et les plugins demandent 13)
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
 end
