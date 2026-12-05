@@ -110,13 +110,28 @@
         "Mountain of 13,500 shards",
         "13,500 shards for the shop"
       ]
+    },
+    {
+      "key": "noads",
+      "product_id": "bz_noads",
+      "type": "NON_CONSUMABLE",
+      "price": "2.99",
+      "ref": "Sans pub",
+      "fr": [
+        "Sans pub",
+        "Retire les pubs de fin de partie et la bannière"
+      ],
+      "en": [
+        "No ads",
+        "Removes end-of-match ads and the banner"
+      ]
     }
   ],
   "age": {
     "violenceCartoonOrFantasy": "FREQUENT_OR_INTENSE",
     "gunsOrOtherWeapons": "FREQUENT_OR_INTENSE",
     "messagingAndChat": true,
-    "advertising": false
+    "advertising": true
   },
   "iap_enabled": true,
   "exclude_eu": true,
