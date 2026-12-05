@@ -1,0 +1,78 @@
+# VOXIDE — tout se fait ici, sans Mac (même compte Codemagic et même clé Apple que ORBYT).
+#   1) « 1 · Compiler l'app »             -> compile l'app iPhone et l'envoie dans App Store Connect / TestFlight
+#   2) « 2 · Remplir la fiche App Store » -> textes FR/EN, captures, catégories, prix, 5 packs d'éclats, âge
+#   3) « 3 · Envoyer à Apple »            -> rattache le dernier build et soumet à la révision d'Apple
+definitions:
+  env: &env
+    groups:
+      - orbyt_signing          # même groupe que ORBYT : CERTIFICATE_PRIVATE_KEY (+ REVIEW_EMAIL, REVIEW_PHONE)
+    vars:
+      BUNDLE_ID: com.cedrikroy.bastionz
+    node: 22
+    xcode: latest
+    cocoapods: default
+
+workflows:
+  voxide-ios:
+    name: 1 · Compiler l'app
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: orbyt
+    environment: *env
+    scripts:
+      - name: Installer les dépendances
+        script: npm ci || npm install
+      - name: Copier le jeu dans l'app iOS
+        script: npx cap sync ios
+      - name: Identifiant de l'app (créé s'il n'existe pas)
+        script: app-store-connect bundle-ids create "$BUNDLE_ID" --name "VOXIDE" --platform IOS || echo "Identifiant déjà enregistré"
+      - name: Signature automatique (certificat + profil créés tout seuls)
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Numéro de build + version (celle du jeu)
+        script: |
+          V=$(tr -d '[:space:]' < version.txt 2>/dev/null)
+          [ -z "$V" ] && V=1.0
+          cd ios/App
+          agvtool new-version -all $((BUILD_NUMBER + 1))
+          sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $V;/g" App.xcodeproj/project.pbxproj
+          echo "Version : $V (build $((BUILD_NUMBER + 1)))"
+      - name: Compiler l'app (.ipa)
+        script: xcode-project build-ipa --workspace "ios/App/App.xcworkspace" --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+
+  voxide-store:
+    name: 2 · Remplir la fiche App Store
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: orbyt
+    environment: *env
+    scripts:
+      - name: Outils
+        script: pip3 install --quiet pyjwt cryptography requests
+      - name: Fiche, captures, prix, achats intégrés
+        script: python3 store/asc_setup.py
+
+  voxide-submit:
+    name: 3 · Envoyer à Apple
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: orbyt
+    environment: *env
+    scripts:
+      - name: Outils
+        script: pip3 install --quiet pyjwt cryptography requests
+      - name: Fiche + envoi à la révision
+        script: python3 store/asc_setup.py --submit
