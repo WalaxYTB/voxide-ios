@@ -18,6 +18,8 @@ end
 target 'App' do
   capacitor_pods
   # Add your Pods here
+  # le plugin AdMob 6.x est écrit pour UMP 2.x (UMP 3 a renommé ses classes : UMPConsentStatus -> ConsentStatus)
+  pod 'GoogleUserMessagingPlatform', '~> 2.7'
 end
 
 post_install do |installer|
