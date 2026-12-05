@@ -32,7 +32,9 @@ workflows:
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
           keychain add-certificates
-          xcode-project use-profiles
+          echo "Profils trouvés :"; ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          xcode-project use-profiles --project "ios/App/App.xcodeproj"
+          grep -n "PROVISIONING_PROFILE_SPECIFIER\|CODE_SIGN_STYLE\|DEVELOPMENT_TEAM" ios/App/App.xcodeproj/project.pbxproj || true
       - name: Numéro de build + version (celle du jeu)
         script: |
           V=$(tr -d '[:space:]' < version.txt 2>/dev/null)
