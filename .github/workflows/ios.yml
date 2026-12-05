@@ -1,0 +1,78 @@
+# Compile l'app iPhone de VOXIDE sur un Mac de GitHub et l'envoie sur App Store Connect (TestFlight).
+# Lancement : onglet « Actions » > « iPhone : envoyer sur TestFlight » > « Run workflow » (ou Claude le lance).
+# Secrets à ajouter UNE fois (Settings > Secrets and variables > Actions) — jamais dans le dépôt :
+#   APPLE_TEAM_ID        identifiant d'équipe (10 caractères, developer.apple.com > Membership)
+#   ASC_KEY_ID           ID de la clé API App Store Connect (rôle Admin)
+#   ASC_ISSUER_ID        Issuer ID affiché au-dessus de la liste des clés
+#   ASC_KEY_P8           contenu complet du fichier AuthKey_XXXX.p8 (de -----BEGIN à -----END)
+name: "iPhone : envoyer sur TestFlight"
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Dépendances
+        run: npm ci || npm install
+      - name: Capacitor + CocoaPods
+        run: npx cap sync ios
+      - name: Clé API App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+      - name: Numéro de version
+        run: |
+          V=$(cat version.txt 2>/dev/null | tr -d '[:space:]')
+          [ -z "$V" ] && V=1.0
+          echo "MV=$V" >> $GITHUB_ENV
+          echo "BN=$((GITHUB_RUN_NUMBER + 100))" >> $GITHUB_ENV
+          echo "Version $V, build $((GITHUB_RUN_NUMBER + 100))"
+      - name: Compilation (archive signée)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${KID}.p8" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic MARKETING_VERSION="$MV" CURRENT_PROJECT_VERSION="$BN" \
+            archive | tail -n 60
+          test -d "$RUNNER_TEMP/App.xcarchive"
+      - name: Envoi sur App Store Connect (TestFlight)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${KID}.p8" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS"
+          echo "Envoyé : version $MV (build $BN). Il apparaît dans App Store Connect > TestFlight après le traitement d'Apple (10 à 30 min)."
+      - name: Nettoyage de la clé
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

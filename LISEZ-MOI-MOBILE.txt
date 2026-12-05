@@ -1,0 +1,49 @@
+VOXIDE — APP MOBILE (Android + iPhone)
+=========================================
+
+Ce dossier est le projet complet de l'app. Le jeu est déjà dedans (www/index.html).
+
+────────────────────────────────────────
+ANDROID : créer le fichier .apk pour ton téléphone
+────────────────────────────────────────
+1. Installe Android Studio (gratuit) : https://developer.android.com/studio
+2. Ouvre Android Studio > « Open » > choisis le dossier « android » de ce projet.
+   La première fois, il télécharge ce qu'il faut (quelques minutes). Laisse-le finir.
+3. Menu « Build » > « Build App Bundle(s) / APK(s) » > « Build APK(s) ».
+4. Quand c'est fini, clique « locate » : le fichier app-debug.apk est là.
+5. Envoie-le sur ton téléphone Android et ouvre-le (autorise « sources inconnues »).
+   Ou branche ton téléphone en USB (mode développeur) et clique sur ▶ dans Android Studio.
+
+Pour le Google Play Store :
+- Compte développeur Google Play (25 $ US, une seule fois).
+- « Build » > « Generate Signed App Bundle / APK » > « Android App Bundle » (.aab), crée ta clé (garde-la précieusement !).
+- Envoie le .aab dans la Google Play Console.
+
+────────────────────────────────────────
+IPHONE : il faut un Mac
+────────────────────────────────────────
+1. Sur un Mac : installe Xcode (App Store) et Node.js, puis dans ce dossier :
+      npm install
+      npx cap sync ios
+      npx cap open ios
+2. Dans Xcode : choisis ton équipe (compte Apple Developer, 99 $ US / an pour l'App Store),
+   branche ton iPhone et clique sur ▶.
+
+────────────────────────────────────────
+PUBLICITÉS (éclats gratuits)
+────────────────────────────────────────
+- Les pubs récompensées sont actives avec les identifiants de TEST de Google
+  (ce sont des fausses pubs « Test Ad » : normal pendant les tests).
+- Avant de publier : crée un compte AdMob (gratuit), une app Android + iOS et une
+  « pub avec récompense » pour chacune. Remplace ensuite :
+    • android/app/src/main/AndroidManifest.xml  -> com.google.android.gms.ads.APPLICATION_ID
+    • ios/App/App/Info.plist                    -> GADApplicationIdentifier
+    • les 2 identifiants « rewarded » dans le jeu (envoie-les à Claude, il refait le jeu).
+- Aucune pub forcée : seulement quand le joueur choisit d'en regarder une
+  (+15 éclats, 6 par jour, ou x2 crédits en fin de partie).
+
+────────────────────────────────────────
+JOUER EN LIGNE
+────────────────────────────────────────
+- EN LIGNE > CRÉER UNE PARTIE > donne le code à tes amis.
+- Fonctionne entre téléphones ET avec la version PC (même code).

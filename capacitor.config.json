@@ -1,0 +1,8 @@
+{
+  "appId": "com.cedrikroy.bastionz",
+  "appName": "VOXIDE",
+  "webDir": "www",
+  "backgroundColor": "#03030a",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "android": { "allowMixedContent": false, "backgroundColor": "#03030a" }
+}

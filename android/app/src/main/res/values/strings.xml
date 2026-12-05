@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VOXIDE</string>
+    <string name="title_activity_main">VOXIDE</string>
+    <string name="package_name">com.cedrikroy.bastionz</string>
+    <string name="custom_url_scheme">com.cedrikroy.bastionz</string>
+</resources>
