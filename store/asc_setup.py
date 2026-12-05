@@ -354,7 +354,8 @@ def iaps(app_id, territories):
 
 @step("Coordonnées pour Apple (révision)")
 def review_details(vid):
-    email, phone = os.environ.get("REVIEW_EMAIL"), os.environ.get("REVIEW_PHONE")
+    email = os.environ.get("REVIEW_EMAIL") or META.get("review_email")
+    phone = os.environ.get("REVIEW_PHONE") or META.get("review_phone")
     attrs = {"contactFirstName": "Cédrik", "contactLastName": "Roy", "notes": META["review_notes"][:4000], "demoAccountRequired": False}
     if email: attrs["contactEmail"] = email
     if phone: attrs["contactPhone"] = phone
@@ -383,12 +384,16 @@ def age_rating(iid):
             attrs[k] = False
     if "lootBox" in d["attributes"]:
         attrs["lootBox"] = True
+    # Questions ajoutées par Apple en 2025-2026 : toujours obligatoires
+    attrs.update({"socialMedia": False, "ageAssurance": False, "messagingAndChat": False, "healthOrWellnessTopics": False,
+                  "advertising": False, "parentalControls": False, "userGeneratedContent": False,
+                  "gunsOrOtherWeapons": "NONE"})
     for k, v in META.get("age", {}).items():
-        if k in d["attributes"]:
-            attrs[k] = v
+        attrs[k] = v
     try:
         call("PATCH", f"/v1/ageRatingDeclarations/{d['id']}", {"data": {"type": "ageRatingDeclarations", "id": d["id"], "attributes": attrs}})
-    except Exception:
+    except Exception as e:
+        print("Âge, 1er essai : " + str(e)[:600], flush=True)
         for k in list(META.get("age", {})):
             if k != "violenceCartoonOrFantasy":
                 attrs.pop(k, None)

@@ -1,123 +1,124 @@
 {
- "bundle_id": "com.cedrikroy.bastionz",
- "copyright": "2026 Cédrik Roy",
- "privacy_url": "https://walaxgames.com/confidentialite.html",
- "support_url": "https://walaxgames.com/contact.html",
- "categories": {
-  "primary": "GAMES",
-  "sub1": "GAMES_ACTION",
-  "sub2": "GAMES_ADVENTURE"
- },
- "review_notes": "VOXIDE est un jeu de tir en blocs (Zombies, Multijoueur, Battle Royale). Tout se joue sans compte : touche le bouton ENTRER d'un mode, puis JOUER (les parties contre des bots marchent sans réseau d'amis). Achats intégrés : 5 packs d'éclats consommables (Boutique > ÉCLATS). Les éclats servent seulement à acheter des objets cosmétiques et des caisses ; les chances de chaque caisse sont affichées avant l'ouverture (Boutique > Caisses > CHANCES). Aucune publicité. Compte Walax facultatif (sauvegarde partagée entre appareils) : il peut être supprimé dans l'app, Réglages > Compte Walax > Supprimer mon compte Walax. Discussion entre amis seulement (ajout par code ami), avec blocage d'un joueur dans l'écran Amis. VOXIDE is a blocky shooter; no login needed; in-app purchases are consumable shard packs in Shop > SHARDS; crate odds are shown before opening; account deletion is in Settings > Walax account.",
- "locales": {
-  "fr-CA": {
-   "subtitle": "Zombies, PvP et Battle Royale",
-   "promotional": "Zombies en coop, multijoueur classé et Battle Royale dans un seul jeu de tir en blocs. Joue avec tes amis, monte en prestige et débloque des camos animés.",
-   "keywords": "fps,zombies,tir,battle royale,multijoueur,pvp,coop,blocs,pixel,armes,classé,amis,arène,survie",
-   "description": "Zombies, multijoueur et Battle Royale dans un seul jeu de tir en blocs.\n\nZOMBIES\nSurvis aux vagues seul ou jusqu'à 4 en coop. Ouvre les portes, rétablis le courant, forge tes armes (feu, givre, foudre) et trouve les secrets de chaque carte. Une vague sur dix, un boss apparaît. Mode Cauchemar et Boss Rush pour les meilleurs.\n\nMULTIJOUEUR\nMatch à mort, Domination, Capture du drapeau, Recherche et destruction, Arène 2v2 et plus. Contre des bots ou en ligne avec tes amis, en partie normale ou en classé, avec des rangs du Bronze au Champion.\n\nBATTLE ROYALE\nSaute de l'avion, ramasse ton équipement et sois le dernier debout pendant que la zone se referme. En solo, duo ou trio.\n\nTON ARSENAL\nDes dizaines d'armes à monter de niveau, des accessoires, des classes personnalisées, des camos de maîtrise animés, des skins, des couteaux et des emotes. Prestiges et carrière pour chaque mode.\n\nAVEC TES AMIS\nGroupe, invitations, discussion, regarde la partie de tes amis en direct. Un seul compte Walax : ta progression te suit sur iPhone, ordinateur et walaxgames.com.\n\nAucune publicité. Achats intégrés facultatifs (éclats) pour la boutique.",
-   "names": [
-    "VOXIDE: Zombies & PvP",
-    "VOXIDE - Jeu de tir"
-   ]
+  "bundle_id": "com.cedrikroy.bastionz",
+  "copyright": "2026 Cédrik Roy",
+  "privacy_url": "https://walaxgames.com/confidentialite.html",
+  "support_url": "https://walaxgames.com/contact.html",
+  "categories": {
+    "primary": "GAMES",
+    "sub1": "GAMES_ACTION",
+    "sub2": "GAMES_ADVENTURE"
   },
-  "en-US": {
-   "subtitle": "Zombies, PvP & Battle Royale",
-   "promotional": "Co-op zombies, ranked multiplayer and Battle Royale in one blocky shooter. Play with friends, prestige up and unlock animated camos.",
-   "keywords": "fps,zombies,shooter,battle royale,multiplayer,pvp,coop,blocky,pixel,guns,ranked,friends,arena",
-   "description": "Zombies, multiplayer and Battle Royale in one blocky shooter.\n\nZOMBIES\nSurvive the waves solo or with up to 4 players in co-op. Open doors, restore the power, forge your weapons (fire, frost, lightning) and find each map's secrets. A boss appears every ten waves. Nightmare mode and Boss Rush for the best players.\n\nMULTIPLAYER\nTeam Deathmatch, Domination, Capture the Flag, Search and Destroy, 2v2 Arena and more. Against bots or online with your friends, casual or ranked, with ranks from Bronze to Champion.\n\nBATTLE ROYALE\nJump from the plane, grab your gear and be the last one standing as the zone closes in. Solo, duo or trio.\n\nYOUR ARSENAL\nDozens of weapons to level up, attachments, custom classes, animated mastery camos, skins, knives and emotes. Prestige and career for every mode.\n\nWITH YOUR FRIENDS\nParty, invites, chat, and watch your friends' matches live. One Walax account: your progress follows you on iPhone, PC and walaxgames.com.\n\nNo ads. Optional in-app purchases (shards) for the shop.",
-   "names": [
-    "VOXIDE: Zombies & PvP",
-    "VOXIDE - Block Shooter"
-   ]
-  }
- },
- "screenshot_dir": {
-  "fr-CA": "fr",
-  "en-US": "fr"
- },
- "iaps": [
-  {
-   "key": "p1",
-   "product_id": "bz_gems_500",
-   "type": "CONSUMABLE",
-   "price": "4.99",
-   "ref": "Eclats 500",
-   "fr": [
-    "Pochette de 500 éclats",
-    "500 éclats pour la boutique"
-   ],
-   "en": [
-    "Pouch of 500 shards",
-    "500 shards for the shop"
-   ]
+  "review_notes": "VOXIDE est un jeu de tir en blocs (Zombies, Multijoueur, Battle Royale). Tout se joue sans compte : touche le bouton ENTRER d'un mode, puis JOUER (les parties contre des bots marchent sans réseau d'amis). Achats intégrés : 5 packs d'éclats consommables (Boutique > ÉCLATS). Les éclats servent seulement à acheter des objets cosmétiques et des caisses ; les chances de chaque caisse sont affichées avant l'ouverture (Boutique > Caisses > CHANCES). Aucune publicité. Compte Walax facultatif (sauvegarde partagée entre appareils) : il peut être supprimé dans l'app, Réglages > Compte Walax > Supprimer mon compte Walax. Discussion entre amis seulement (ajout par code ami), avec blocage d'un joueur dans l'écran Amis. VOXIDE is a blocky shooter; no login needed; in-app purchases are consumable shard packs in Shop > SHARDS; crate odds are shown before opening; account deletion is in Settings > Walax account.",
+  "locales": {
+    "fr-CA": {
+      "subtitle": "Zombies, PvP et Battle Royale",
+      "promotional": "Zombies en coop, multijoueur classé et Battle Royale dans un seul jeu de tir en blocs. Joue avec tes amis, monte en prestige et débloque des camos animés.",
+      "keywords": "fps,zombies,tir,battle royale,multijoueur,pvp,coop,blocs,pixel,armes,classé,amis,arène,survie",
+      "description": "Zombies, multijoueur et Battle Royale dans un seul jeu de tir en blocs.\n\nZOMBIES\nSurvis aux vagues seul ou jusqu'à 4 en coop. Ouvre les portes, rétablis le courant, forge tes armes (feu, givre, foudre) et trouve les secrets de chaque carte. Une vague sur dix, un boss apparaît. Mode Cauchemar et Boss Rush pour les meilleurs.\n\nMULTIJOUEUR\nMatch à mort, Domination, Capture du drapeau, Recherche et destruction, Arène 2v2 et plus. Contre des bots ou en ligne avec tes amis, en partie normale ou en classé, avec des rangs du Bronze au Champion.\n\nBATTLE ROYALE\nSaute de l'avion, ramasse ton équipement et sois le dernier debout pendant que la zone se referme. En solo, duo ou trio.\n\nTON ARSENAL\nDes dizaines d'armes à monter de niveau, des accessoires, des classes personnalisées, des camos de maîtrise animés, des skins, des couteaux et des emotes. Prestiges et carrière pour chaque mode.\n\nAVEC TES AMIS\nGroupe, invitations, discussion, regarde la partie de tes amis en direct. Un seul compte Walax : ta progression te suit sur iPhone, ordinateur et walaxgames.com.\n\nAucune publicité. Achats intégrés facultatifs (éclats) pour la boutique.",
+      "names": [
+        "VOXIDE: Zombies & PvP",
+        "VOXIDE - Jeu de tir"
+      ]
+    },
+    "en-US": {
+      "subtitle": "Zombies, PvP & Battle Royale",
+      "promotional": "Co-op zombies, ranked multiplayer and Battle Royale in one blocky shooter. Play with friends, prestige up and unlock animated camos.",
+      "keywords": "fps,zombies,shooter,battle royale,multiplayer,pvp,coop,blocky,pixel,guns,ranked,friends,arena",
+      "description": "Zombies, multiplayer and Battle Royale in one blocky shooter.\n\nZOMBIES\nSurvive the waves solo or with up to 4 players in co-op. Open doors, restore the power, forge your weapons (fire, frost, lightning) and find each map's secrets. A boss appears every ten waves. Nightmare mode and Boss Rush for the best players.\n\nMULTIPLAYER\nTeam Deathmatch, Domination, Capture the Flag, Search and Destroy, 2v2 Arena and more. Against bots or online with your friends, casual or ranked, with ranks from Bronze to Champion.\n\nBATTLE ROYALE\nJump from the plane, grab your gear and be the last one standing as the zone closes in. Solo, duo or trio.\n\nYOUR ARSENAL\nDozens of weapons to level up, attachments, custom classes, animated mastery camos, skins, knives and emotes. Prestige and career for every mode.\n\nWITH YOUR FRIENDS\nParty, invites, chat, and watch your friends' matches live. One Walax account: your progress follows you on iPhone, PC and walaxgames.com.\n\nNo ads. Optional in-app purchases (shards) for the shop.",
+      "names": [
+        "VOXIDE: Zombies & PvP",
+        "VOXIDE - Block Shooter"
+      ]
+    }
   },
-  {
-   "key": "p2",
-   "product_id": "bz_gems_1000",
-   "type": "CONSUMABLE",
-   "price": "7.99",
-   "ref": "Eclats 1000",
-   "fr": [
-    "Sac de 1 000 éclats",
-    "1 000 éclats pour la boutique"
-   ],
-   "en": [
-    "Bag of 1,000 shards",
-    "1,000 shards for the shop"
-   ]
+  "screenshot_dir": {
+    "fr-CA": "fr",
+    "en-US": "fr"
   },
-  {
-   "key": "p3",
-   "product_id": "bz_gems_2800",
-   "type": "CONSUMABLE",
-   "price": "19.99",
-   "ref": "Eclats 2800",
-   "fr": [
-    "Coffre de 2 800 éclats",
-    "2 800 éclats pour la boutique"
-   ],
-   "en": [
-    "Chest of 2,800 shards",
-    "2,800 shards for the shop"
-   ]
+  "iaps": [
+    {
+      "key": "p1",
+      "product_id": "bz_gems_500",
+      "type": "CONSUMABLE",
+      "price": "4.99",
+      "ref": "Eclats 500",
+      "fr": [
+        "Pochette de 500 éclats",
+        "500 éclats pour la boutique"
+      ],
+      "en": [
+        "Pouch of 500 shards",
+        "500 shards for the shop"
+      ]
+    },
+    {
+      "key": "p2",
+      "product_id": "bz_gems_1000",
+      "type": "CONSUMABLE",
+      "price": "7.99",
+      "ref": "Eclats 1000",
+      "fr": [
+        "Sac de 1 000 éclats",
+        "1 000 éclats pour la boutique"
+      ],
+      "en": [
+        "Bag of 1,000 shards",
+        "1,000 shards for the shop"
+      ]
+    },
+    {
+      "key": "p3",
+      "product_id": "bz_gems_2800",
+      "type": "CONSUMABLE",
+      "price": "19.99",
+      "ref": "Eclats 2800",
+      "fr": [
+        "Coffre de 2 800 éclats",
+        "2 800 éclats pour la boutique"
+      ],
+      "en": [
+        "Chest of 2,800 shards",
+        "2,800 shards for the shop"
+      ]
+    },
+    {
+      "key": "p4",
+      "product_id": "bz_gems_5000",
+      "type": "CONSUMABLE",
+      "price": "29.99",
+      "ref": "Eclats 5000",
+      "fr": [
+        "Trésor de 5 000 éclats",
+        "5 000 éclats pour la boutique"
+      ],
+      "en": [
+        "Treasure of 5,000 shards",
+        "5,000 shards for the shop"
+      ]
+    },
+    {
+      "key": "p5",
+      "product_id": "bz_gems_13500",
+      "type": "CONSUMABLE",
+      "price": "79.99",
+      "ref": "Eclats 13500",
+      "fr": [
+        "Montagne de 13 500 éclats",
+        "13 500 éclats pour la boutique"
+      ],
+      "en": [
+        "Mountain of 13,500 shards",
+        "13,500 shards for the shop"
+      ]
+    }
+  ],
+  "age": {
+    "violenceCartoonOrFantasy": "FREQUENT_OR_INTENSE",
+    "gunsOrOtherWeapons": "FREQUENT_OR_INTENSE",
+    "messagingAndChat": true,
+    "advertising": false
   },
-  {
-   "key": "p4",
-   "product_id": "bz_gems_5000",
-   "type": "CONSUMABLE",
-   "price": "29.99",
-   "ref": "Eclats 5000",
-   "fr": [
-    "Trésor de 5 000 éclats",
-    "5 000 éclats pour la boutique"
-   ],
-   "en": [
-    "Treasure of 5,000 shards",
-    "5,000 shards for the shop"
-   ]
-  },
-  {
-   "key": "p5",
-   "product_id": "bz_gems_13500",
-   "type": "CONSUMABLE",
-   "price": "79.99",
-   "ref": "Eclats 13500",
-   "fr": [
-    "Montagne de 13 500 éclats",
-    "13 500 éclats pour la boutique"
-   ],
-   "en": [
-    "Mountain of 13,500 shards",
-    "13,500 shards for the shop"
-   ]
-  }
- ],
- "age": {
-  "violenceCartoonOrFantasy": "FREQUENT_OR_INTENSE",
-  "gunsOrOtherWeapons": "FREQUENT_OR_INTENSE",
-  "messagingAndChat": true,
-  "advertising": false
- },
- "iap_enabled": true,
- "exclude_eu": true
+  "iap_enabled": true,
+  "exclude_eu": true,
+  "review_email": "cedrikroy3@gmail.com"
 }
