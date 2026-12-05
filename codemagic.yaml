@@ -44,7 +44,10 @@ workflows:
           sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $V;/g" App.xcodeproj/project.pbxproj
           echo "Version : $V (build $((BUILD_NUMBER + 1)))"
       - name: Compiler l'app (.ipa)
-        script: xcode-project build-ipa --workspace "ios/App/App.xcworkspace" --scheme "App"
+        script: |
+          xcode-project build-ipa --workspace "ios/App/App.xcworkspace" --scheme "App" || {
+            echo "===== ERREURS XCODE ====="; grep -h -n -E "error:|error \(|fatal" /tmp/xcodebuild_logs/*.log | head -60
+            echo "===== FIN DU JOURNAL ====="; tail -n 60 /tmp/xcodebuild_logs/*.log; exit 1; }
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
