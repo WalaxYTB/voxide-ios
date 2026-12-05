@@ -23,6 +23,15 @@ def _clean_key(raw):
     if not raw:
         return raw
     k = raw.strip().strip('"').strip("'")
+    # Codemagic peut donner une référence plutôt que la clé : @env:NOM ou @file:chemin
+    if k.startswith("@env:"):
+        print("Clé fournie via @env:", flush=True)
+        return _clean_key(os.environ.get(k[5:], ""))
+    if k.startswith("@file:"):
+        print("Clé fournie via @file:", flush=True)
+        k = k[6:]
+    if os.path.isfile(os.path.expanduser(k)):
+        k = os.path.expanduser(k)
     if os.path.isfile(k):
         k = open(k).read()
     k = k.replace("\\n", "\n").replace("\r", "")
@@ -39,7 +48,15 @@ def _clean_key(raw):
     return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
 
 
-PK = _clean_key(os.environ.get("ASC_PRIVATE_KEY") or os.environ.get("APP_STORE_CONNECT_PRIVATE_KEY"))
+RAWK = os.environ.get("ASC_PRIVATE_KEY") or os.environ.get("APP_STORE_CONNECT_PRIVATE_KEY") or ""
+print("Forme de la clé reçue : " + ("@env" if RAWK.startswith("@env:") else "@file" if RAWK.startswith("@file:")
+      else "PEM" if "BEGIN" in RAWK else "fichier" if os.path.isfile(RAWK.strip()) else "autre") + f" ({len(RAWK)} car.)", flush=True)
+PK = _clean_key(RAWK)
+if KID and (not PK or len(PK) < 200):
+    import glob
+    for f in glob.glob(os.path.expanduser("~/private_keys/AuthKey_*.p8")) + glob.glob(os.path.expanduser("~/.appstoreconnect/private_keys/*.p8")):
+        print("Clé lue depuis " + os.path.basename(f), flush=True)
+        PK = open(f).read(); break
 print(f"Clé API : Issuer {'OK' if ISS else 'MANQUANT'} · Key ID {'OK' if KID else 'MANQUANT'} · "
       f"clé privée {len(PK or '')} caractères", flush=True)
 SUBMIT = "--submit" in sys.argv
