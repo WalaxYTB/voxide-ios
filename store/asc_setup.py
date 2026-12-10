@@ -418,11 +418,28 @@ def submit(app_id, vid, iap_ids):
         except Exception as e:
             if "409" not in str(e):
                 log(False, f"Soumission achat {iid} — {e}")
-    rs = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-              "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
-    call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs}},
-        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+    # Une soumission déjà ouverte (refusée « problèmes non résolus », ou prête) est REPRISE :
+    # Apple n'accepte qu'une soumission ouverte à la fois (refus de la 3.77.1 : plantage iOS 27, scènes UIKit).
+    rs = None
+    try:
+        open_rs = call("GET", "/v1/reviewSubmissions", params={"filter[app]": app_id, "filter[platform]": "IOS",
+                       "filter[state]": "UNRESOLVED_ISSUES,READY_FOR_REVIEW", "limit": 5})["data"]
+        if open_rs:
+            rs = open_rs[0]["id"]
+            log(True, f"Soumission déjà ouverte reprise ({open_rs[0]['attributes'].get('state')})")
+    except Exception as e:
+        log(False, f"Recherche d'une soumission ouverte — {e}")
+    if not rs:
+        rs = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                  "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
+    try:
+        call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs}},
+            "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+    except Exception as e:
+        if "409" not in str(e):
+            raise
+        log(True, "La version est déjà dans la soumission")
     call("PATCH", f"/v1/reviewSubmissions/{rs}", {"data": {"type": "reviewSubmissions", "id": rs, "attributes": {"submitted": True}}})
     log(True, "VOXIDE est envoyé à Apple pour révision !")
 
